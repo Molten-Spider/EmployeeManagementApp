@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"]="Salary Rates";
+}
+
+<h2 class="mb-4">Salary Conversion Rates (Dummy)</h2>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr><th>Currency</th><th>Rate</th></tr>
+    </thead>
+    <tbody>
+        @foreach(var rate in ViewBag.Rates)
+        {
+            <tr><td>@rate.Key</td><td>@rate.Value</td></tr>
+        }
+    </tbody>
+</table>

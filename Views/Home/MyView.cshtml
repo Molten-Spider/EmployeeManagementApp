@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Company Overview";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">@ViewBag.Greeting</h1>
+    <img src="~/images/@(DateTime.Now.Hour<12?"sunrise.jpg":DateTime.Now.Hour<17?"afternoon.jpg":"sunset.jpg")" class="header-img my-3">
+    <p class="lead">Welcome to our employee portal!</p>
+    <a asp-action="Welcome" class="btn btn-custom btn-lg">Go to Welcome Page</a>
+</div>
+
+<h2 class="mb-4">Our Employees</h2>
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    @for(int i=1;i<=10;i++){
+        <div class="col">
+            <div class="card p-3 h-100">
+                <h5 class="card-title">Employee @i</h5>
+                <p class="card-text">Designation: Role @i</p>
+                <a href="#" class="btn btn-outline-success">View Profile</a>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="mt-5">
+    <h2>Employee Table</h2>
+    <table class="table table-hover table-striped table-bordered">
+        <thead class="table-dark">
+            <tr><th>ID</th><th>Name</th><th>Designation</th></tr>
+        </thead>
+        <tbody>
+            @for(int i=1;i<=10;i++){
+                <tr><td>@i</td><td>Employee @i</td><td>Role @i</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
